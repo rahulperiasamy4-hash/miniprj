@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Courses</title>
+  </head>
+  <body>
+    <h1>Available Courses</h1>
+    <p><a href="/dashboard">Back to Dashboard</a></p>
+    <ul>
+      {% for c in courses %}
+        <li>
+          <strong>{{ c.title }}</strong> ({{ c.level }}) - {{ c.description }}
+          <a href="/enroll/{{ c.id }}">Enroll</a>
+          {% if c.quizzes|length > 0 %}
+            <a href="/quiz/{{ c.id }}">Take Quiz</a>
+          {% endif %}
+          <ul>
+            {% for cont in c.contents %}
+              <li>{{ cont.title }} - {{ cont.content_text or cont.content_url }}</li>
+            {% endfor %}
+          </ul>
+        </li>
+      {% else %}
+        <li>No courses available.</li>
+      {% endfor %}
+    </ul>
+  </body>
+</html>

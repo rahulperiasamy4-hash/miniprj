@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Quiz Results</title>
+  </head>
+  <body>
+    <h1>Quiz Results</h1>
+    <table>
+      <thead>
+        <tr><th>User</th><th>Quiz</th><th>Score</th><th>Attempt</th><th>Date</th></tr>
+      </thead>
+      <tbody>
+      {% for r in results %}
+        <tr>
+          <td>{{ r.user.name }}</td>
+          <td>{{ r.quiz.title }}</td>
+          <td>{{ r.score }}</td>
+          <td>{{ r.attempt_number }}</td>
+          <td>{{ r.taken_at.strftime('%Y-%m-%d %H:%M') }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="5">No results</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    <p><a href="/admin">Back</a></p>
+  </body>
+</html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Quiz - {{ course.title }}</title>
+  </head>
+  <body>
+    <h1>Quiz: {{ course.title }}</h1>
+    <form method="post">
+      {% for q in questions %}
+        <fieldset>
+          <legend>{{ loop.index }}. {{ q.q }}</legend>
+          {% for opt in q.options %}
+            <label>
+              <input type="radio" name="answer_{{ loop.parent.index0 }}" value="{{ loop.index0 }}"> {{ opt }}
+            </label><br>
+          {% endfor %}
+        </fieldset>
+      {% else %}
+        <p>No quiz available for this course.</p>
+      {% endfor %}
+      {% if questions %}
+        <button type="submit">Submit Quiz</button>
+      {% endif %}
+    </form>
+    <p><a href="/courses">Back to courses</a></p>
+  </body>
+</html>

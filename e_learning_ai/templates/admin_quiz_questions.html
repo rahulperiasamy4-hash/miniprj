@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Quiz Questions</title>
+  </head>
+  <body>
+    <h1>Questions for {{ quiz.title }}</h1>
+    <form method="post">
+      <label>Question text: <input name="question_text" required></label><br>
+      <label>Option A: <input name="option_a"></label><br>
+      <label>Option B: <input name="option_b"></label><br>
+      <label>Option C: <input name="option_c"></label><br>
+      <label>Option D: <input name="option_d"></label><br>
+      <label>Correct option (A/B/C/D): <input name="correct_option" required></label><br>
+      <button type="submit">Add Question</button>
+    </form>
+    <h2>Existing Questions</h2>
+    <ul>
+      {% for q in quiz.questions %}
+        <li>{{ q.question_text }} (Correct: {{ q.correct_option }})</li>
+      {% else %}
+        <li>No questions yet.</li>
+      {% endfor %}
+    </ul>
+    <p><a href="/admin/quizzes">Back</a></p>
+  </body>
+</html>

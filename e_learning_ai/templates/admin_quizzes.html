@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Manage Quizzes</title>
+  </head>
+  <body>
+    <h1>Manage Quizzes</h1>
+    <form method="post">
+      <label>Course:
+        <select name="course_id">
+          {% for c in courses %}
+            <option value="{{ c.id }}">{{ c.title }}</option>
+          {% endfor %}
+        </select>
+      </label><br>
+      <label>Title: <input name="title" required></label><br>
+      <button type="submit">Create Quiz</button>
+    </form>
+    <h2>Existing Quizzes</h2>
+    <ul>
+      {% for q in quizzes %}
+        <li>{{ q.title }} ({{ q.course.title }}) - <a href="/admin/quiz/{{ q.id }}/questions">Questions</a></li>
+      {% else %}
+        <li>No quizzes yet.</li>
+      {% endfor %}
+    </ul>
+    <p><a href="/admin">Back</a></p>
+  </body>
+</html>

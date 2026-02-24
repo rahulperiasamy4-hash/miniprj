@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Manage Subjects</title>
+  </head>
+  <body>
+    <h1>Manage Subjects</h1>
+    <form method="post">
+      <label>Title: <input name="title" required></label><br>
+      <label>Description: <input name="description"></label><br>
+      <button type="submit">Create Subject</button>
+    </form>
+    <h2>Existing Subjects</h2>
+    <ul>
+      {% for s in subjects %}
+        <li>{{ s.title }} - {{ s.description }}</li>
+      {% else %}
+        <li>No subjects yet.</li>
+      {% endfor %}
+    </ul>
+    <p><a href="/admin">Back</a></p>
+  </body>
+</html>

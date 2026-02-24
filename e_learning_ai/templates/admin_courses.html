@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Manage Courses</title>
+  </head>
+  <body>
+    <h1>Manage Courses</h1>
+    <form method="post">
+      <label>Title: <input name="title" required></label><br>
+      <label>Description: <input name="description"></label><br>
+      <label>Level:
+        <select name="level">
+          <option>Beginner</option>
+          <option>Intermediate</option>
+          <option>Advanced</option>
+        </select>
+      </label><br>
+      <label>Subject:
+        <select name="subject_id">
+          {% for s in subjects %}
+            <option value="{{ s.id }}">{{ s.title }}</option>
+          {% endfor %}
+        </select>
+      </label><br>
+      <button type="submit">Create Course</button>
+    </form>
+    <h2>Existing Courses</h2>
+    <ul>
+      {% for c in courses %}
+        <li>{{ c.title }} ({{ c.level }}) - <a href="/admin/courses/{{ c.id }}/contents">Contents</a></li>
+      {% else %}
+        <li>No courses yet.</li>
+      {% endfor %}
+    </ul>
+    <p><a href="/admin">Back</a></p>
+  </body>
+</html>
